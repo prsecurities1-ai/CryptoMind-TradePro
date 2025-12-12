@@ -86,7 +86,7 @@ const Sidebar: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, o
 };
 
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { user } = useStore();
+  const { user, clearAllData } = useStore();
   const navigate = useNavigate();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -129,6 +129,13 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             <Link to="/profile" className="hidden md:flex w-9 h-9 rounded-full bg-slate-700 items-center justify-center hover:bg-primary transition text-white">
                {user.username.charAt(0).toUpperCase()}
             </Link>
+            <button onClick={() => {
+              clearAllData();
+              navigate('/onboarding');
+            }} className="hidden md:flex items-center gap-2 px-4 py-2 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 hover:text-red-300 transition font-medium text-sm">
+              <LogOut size={16} />
+              <span>Logout</span>
+            </button>
          </div>
        </header>
       <main className="flex-1 overflow-y-auto pt-16 pb-20 md:pb-0">

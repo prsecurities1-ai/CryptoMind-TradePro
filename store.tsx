@@ -13,6 +13,7 @@ interface AppContextType {
   setCoins: (coins: CryptoCoin[]) => void;
   addChatMessage: (message: ChatMessage) => void;
   clearChat: () => void;
+  clearAllData: () => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -143,10 +144,23 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     setChatHistory([]);
   };
 
+  const clearAllData = () => {
+    setUser(INITIAL_USER);
+    setPositions([]);
+    setChatHistory([{ 
+      role: 'model', 
+      text: 'Hello! I am your AI trading assistant. Ask me about market strategies, technical analysis, or specific coins.', 
+      timestamp: Date.now() 
+    }]);
+    localStorage.removeItem('gemini_trade_user');
+    localStorage.removeItem('gemini_trade_positions');
+    localStorage.removeItem('gemini_trade_chat');
+  };
+
   return (
     <AppContext.Provider value={{ 
       user, positions, coins, chatHistory,
-      updateUser, addFunds, openPosition, closePosition, setCoins, addChatMessage, clearChat 
+      updateUser, addFunds, openPosition, closePosition, setCoins, addChatMessage, clearChat, clearAllData 
     }}>
       {children}
     </AppContext.Provider>
