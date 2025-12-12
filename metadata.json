@@ -1,0 +1,5 @@
+{
+  "name": "CryptoMind Trade Pro",
+  "description": "A mobile-first crypto paper trading simulator powered by Gemini 2.5 Flash for real-time market analysis.",
+  "requestFramePermissions": []
+}
